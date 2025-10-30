@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque - O Mestre dos Salgados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Gestão de Estoque</h1>
+        <p>O Mestre dos Salgados | Protótipo V - Controle de Estoque</p>
+    </header>
+
+    <main>
+        <section id="navegacao-cadastro">
+            <h2>Gestão Rápida</h2>
+            <button onclick="window.location.href='cadastro.html'">➕ Cadastrar Novo Item</button>
+            <button onclick="mostrarAlertaMinimo()">Ver Itens com Estoque Baixo</button>
+        </section>
+        
+        <hr>
+        
+        <section id="entrada-estoque">
+            <h2>Dar Entrada/Aumentar Estoque</h2>
+            <form id="form-entrada-estoque">
+                <div>
+                    <label for="nome-entrada">Nome do Item:</label>
+                    <input type="text" id="nome-entrada" list="lista-itens-cadastrados" required>
+                </div>
+                <div>
+                    <label for="quantidade-entrada">Quantidade a Adicionar:</label>
+                    <input type="number" id="quantidade-entrada" min="1" required>
+                </div>
+                <button type="submit">Adicionar ao Estoque</button>
+                
+                <datalist id="lista-itens-cadastrados"></datalist>
+            </form>
+        </section>
+        
+        <hr>
+
+        <section id="lista-estoque">
+            <h2>Itens em Estoque</h2>
+            <div id="controles">
+                <input type="text" id="campo-busca" placeholder="Pesquisar por nome do item..." onkeyup="buscarProduto()">
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantidade</th>
+                        <th>Estoque Mínimo</th>
+                        <th>Status</th>
+                        <th>Última Compra</th> 
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-estoque">
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Projeto de Extensão V - Omar Borges Rocha de Jesus</p>
+    </footer>
+
+    <script src="script.js"></script> 
+</body>
+</html>

@@ -1,0 +1,184 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6; /* Fundo suave */
+    color: #333;
+}
+
+header {
+    background-color: #007bff; /* Azul primário */
+    color: white;
+    padding: 25px; /* Espaçamento maior no header */
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto; /* Aumenta a margem externa */
+    padding: 30px; /* Aumenta o padding interno */
+    background-color: white;
+    border-radius: 10px; /* Levemente mais arredondado */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ESTILOS GERAIS DE INPUT E BOTÃO --- */
+
+input[type="text"],
+input[type="number"] {
+    padding: 12px; /* Espaçamento interno maior */
+    border: 1px solid #999; /* Borda mais visível */
+    border-radius: 8px;
+    width: 220px; /* Largura padrão ligeiramente maior */
+    box-sizing: border-box;
+}
+
+button {
+    color: white;
+    padding: 12px 20px; /* Aumenta o padding do botão */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    min-width: 180px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-top: 5px; /* Pequeno espaçamento superior para alinhamento */
+}
+
+button:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Seções de Formulários --- */
+
+#cadastro-novo, #entrada-estoque {
+    padding: 25px; /* Aumenta o padding da seção */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 30px; /* Aumenta o espaçamento abaixo da seção */
+}
+
+#cadastro-novo form, #entrada-estoque form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px; /* AUMENTA O ESPAÇAMENTO ENTRE OBJETOS (inputs/botões) */
+    align-items: flex-end;
+}
+
+/* Cor do Botão de CADASTRO */
+#cadastro-novo button[type="submit"] {
+    background-color: #28a745;
+}
+#cadastro-novo button[type="submit"]:hover {
+    background-color: #1e7e34;
+}
+
+/* Cor do Botão de ENTRADA */
+#entrada-estoque button[type="submit"] {
+    background-color: #007bff;
+}
+#entrada-estoque button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* --- Seção de Navegação Rápida (index.html) --- */
+#navegacao-cadastro {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* AUMENTA O ESPAÇAMENTO ENTRE OS BOTÕES */
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+#navegacao-cadastro button {
+    background-color: #28a745; 
+    min-width: 250px;
+}
+
+/* Botão de Alerta */
+#navegacao-cadastro button:nth-last-child(1) { 
+    background-color: #ffc107;
+    color: #333;
+}
+#navegacao-cadastro button:nth-last-child(1):hover {
+    background-color: #e0a800;
+}
+
+/* --- Controles e Busca --- */
+#controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#campo-busca {
+    padding: 12px;
+    border: 1px solid #999;
+    border-radius: 8px;
+    width: 350px;
+}
+
+/* --- Tabela de Estoque --- */
+table {
+    width: 100%;
+    border-collapse: separate; /* Permite bordas separadas */
+    border-spacing: 0; /* Remove espaçamento entre células */
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #aaa; /* Borda externa mais visível */
+}
+
+th, td {
+    padding: 15px; /* AUMENTA O ESPAÇAMENTO INTERNO (padding) */
+    text-align: left;
+    border-bottom: 1px solid #aaa; /* Linha divisória mais visível */
+    border-right: 1px solid #eee; /* Pequena linha vertical para destacar colunas */
+}
+
+th {
+    background-color: #e9ecef; /* Fundo cinza claro para cabeçalho */
+    font-weight: bold;
+    border-right: 1px solid #ccc;
+}
+
+/* Remove a borda inferior da última linha e a borda direita da última coluna */
+tr:last-child td {
+    border-bottom: none;
+}
+th:last-child, td:last-child {
+    border-right: none;
+}
+
+/* Estilo para itens com estoque baixo */
+.estoque-baixo {
+    background-color: #fce8e8; /* Fundo vermelho muito suave */
+    color: #9f3a38; /* Texto bordô */
+    font-weight: bold;
+}
+
+/* Botão de Excluir */
+.btn-excluir {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px; /* Ajusta o tamanho do botão dentro da célula */
+    border-radius: 4px;
+    cursor: pointer;
+    min-width: 80px;
+    box-shadow: none;
+}
+.btn-excluir:hover {
+    background-color: #c82333;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #343a40;
+    color: white;
+    margin-top: 30px;
+}

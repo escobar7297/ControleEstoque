@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta de Estoque Baixo</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        header {
+            background-color: #cc0000;
+        }
+        #alerta-estoque h2 {
+            color: #cc0000;
+            border-bottom: 2px solid #cc0000;
+            padding-bottom: 10px;
+        }
+        #alerta-estoque a {
+            color: #00c978; 
+            font-weight: bold;
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+        }
+        .data-destaque {
+            font-weight: bold;
+            color: #0056b3; 
+        }
+        #tabela-alerta .estoque-baixo { 
+            background-color: #ffe0e0;
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Alerta de Estoque Baixo (Ação Imediata!)</h1>
+    </header>
+
+    <main>
+        <section id="alerta-estoque">
+            <a href="index.html">← Voltar para a Gestão de Estoque</a>
+            <h2>Itens que Requerem Reposição</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantidade Atual</th>
+                        <th>Estoque Mínimo</th>
+                        <th>Status</th>
+                        <th>Última Compra</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-alerta">
+                    </tbody>
+            </table>
+
+            <p id="mensagem-vazio" style="display: none; text-align: center; font-size: 1.2em; color: #555;">
+                Nenhum item com estoque abaixo do mínimo. Tudo OK!
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Protótipo O Mestre dos Salgados</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const itensBaixoEstoqueJSON = localStorage.getItem('itensBaixoEstoque');
+            const itensBaixoEstoque = JSON.parse(itensBaixoEstoqueJSON) || [];
+            
+            const tabelaAlerta = document.getElementById('tabela-alerta');
+            const mensagemVazio = document.getElementById('mensagem-vazio');
+
+            if (itensBaixoEstoque.length === 0) {
+                mensagemVazio.style.display = 'block';
+                return;
+            }
+
+            itensBaixoEstoque.forEach(produto => {
+                const linha = tabelaAlerta.insertRow();
+                linha.classList.add('estoque-baixo'); 
+
+                linha.insertCell(0).textContent = produto.nome;
+                linha.insertCell(1).textContent = produto.quantidade;
+                linha.insertCell(2).textContent = produto.minimo;
+                linha.insertCell(3).textContent = 'BAIXO!';
+
+                const dataOriginal = produto.ultimaCompra;
+                const dataObjeto = new Date(dataOriginal);
+                const dataFormatada = dataObjeto.toLocaleDateString('pt-BR', {timeZone: 'UTC'}); 
+                
+                const cellData = linha.insertCell(4);
+                cellData.textContent = dataFormatada;
+                cellData.classList.add('data-destaque');
+            });
+        });
+    </script>
+</body>
+</html>
